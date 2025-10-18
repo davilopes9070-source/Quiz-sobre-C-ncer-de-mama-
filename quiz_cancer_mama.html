@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Interativo – Sinais e Sintomas do Câncer de Mama</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffe6f0;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #d63384;
+      margin-top: 40px;
+      text-align: center;
+    }
+    .quiz-container {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 700px;
+      padding: 20px 30px;
+      margin: 30px auto;
+    }
+    .question {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 6px 0;
+      padding: 10px;
+      background: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    .answers button:hover {
+      background: #f48fb1;
+    }
+    .result {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #c2185b;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎀 Quiz Interativo – Sinais e Sintomas do Câncer de Mama</h1>
+  <div class="quiz-container">
+    <div id="quiz"></div>
+    <div class="result" id="result"></div>
+  </div>
+  <footer>
+    Criado por <b>KRTDHA</b> – Campanha Outubro Rosa 🌸
+  </footer>
+
+  <script>
+    const questions = [
+      {q:'O sintoma mais comum do câncer de mama é:', a:['Dor constante nas mamas','Nódulo endurecido e fixo','Vermelhidão passageira','Febre local'], c:1},
+      {q:'Um nódulo maligno costuma ser:', a:['Móvel e indolor','Firme, irregular e aderido','Liso e mole','Dolorido e pequeno'], c:1},
+      {q:'Alterações no formato ou tamanho das mamas podem indicar:', a:['Crescimento normal','Câncer de mama','Mudança hormonal simples','Nenhum problema'], c:1},
+      {q:'Covinhas na pele da mama indicam:', a:['Lesão','Tração por tumor','Produção de leite','Infecção'], c:1},
+      {q:'Pele com aspecto de casca de laranja indica:', a:['Infecção leve','Reação alérgica','Obstrução linfática','Irritação'], c:2},
+      {q:'Secreção sanguinolenta pelo mamilo indica:', a:['Gravidez','Infecção','Câncer de mama','Medicamento'], c:2},
+      {q:'O câncer de mama pode afetar apenas uma mama?', a:['Sim','Não'], c:0},
+      {q:'Retração do mamilo pode ser sinal de:', a:['Mastite','Câncer de mama','Desequilíbrio hormonal','Trauma'], c:1},
+      {q:'Vermelhidão persistente pode indicar:', a:['Irritação leve','Infecção','Câncer inflamatório','Nenhum risco'], c:2},
+      {q:'Dor isolada nas mamas é típica de câncer?', a:['Sim','Raramente','Nunca','Apenas em adolescentes'], c:1},
+      {q:'Inchaço em parte da mama pode indicar:', a:['Retenção de líquido','Cisto','Câncer inflamatório','Menstruação'], c:2},
+      {q:'Linfonodos aumentados na axila podem indicar:', a:['Gripe','Câncer de mama','Exercício físico','Desidratação'], c:1},
+      {q:'Feridas no mamilo que não cicatrizam podem ser:', a:['Irritação','Infecção','Câncer de mama','Alergia'], c:2},
+      {q:'Sensação de peso ou endurecimento em parte da mama indica:', a:['Tensão muscular','Cisto benigno','Presença de tumor','Normalidade'], c:2},
+      {q:'O câncer de mama pode causar coceira persistente?', a:['Sim','Não','Apenas por alergia','Apenas em gestantes'], c:0},
+      {q:'O aspecto da aréola pode mudar em casos de câncer?', a:['Sim','Não'], c:0},
+      {q:'Inversão recente do mamilo é sinal de alerta?', a:['Sim','Não'], c:0},
+      {q:'Caroços doloridos nas duas mamas geralmente são:', a:['Tumores malignos','Alterações hormonais benignas','Cistos malignos','Fibroses'], c:1},
+      {q:'O câncer de mama pode causar aumento de temperatura local?', a:['Sim','Não','Apenas em infecções','Apenas em jovens'], c:0},
+      {q:'Veias mais visíveis e dilatadas podem indicar:', a:['Aumento normal de circulação','Crescimento tumoral','Reação alérgica','Exercício'], c:1}
+    ];
+
+    let current = 0, score = 0;
+    const quiz = document.getElementById('quiz');
+    const result = document.getElementById('result');
+
+    function showQuestion() {
+      if (current >= questions.length) {
+        quiz.innerHTML = '';
+        result.innerHTML = `🎉 Você acertou ${score} de ${questions.length} perguntas!<br><br>💕 A detecção precoce salva vidas! Ao perceber qualquer alteração, procure um profissional de saúde.`;
+        return;
+      }
+      const q = questions[current];
+      let html = `<div class='question'><b>${current+1}. </b>${q.q}</div><div class='answers'>`;
+      q.a.forEach((alt,i)=>{
+        html += `<button onclick='checkAnswer(${i})'>${alt}</button>`;
+      });
+      html += `</div>`;
+      quiz.innerHTML = html;
+    }
+
+    function checkAnswer(i){
+      if (i === questions[current].c) score++;
+      current++;
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
